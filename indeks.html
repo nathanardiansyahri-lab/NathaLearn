@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6d5aff" />
+  <meta name="description" content="NathaLearn — belajar lebih terarah dengan AI. Dibuat oleh Nathan Ardiansyahri Putra." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="NathaLearn" />
+  <title>NathaLearn</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
+    <div class="brand">
+      <img src="/icon.svg" alt="" width="32" height="32" />
+      <div>
+        <strong>NathaLearn</strong>
+        <small>by Nathan A.P.</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-go="home"><span class="nav-icon">⌂</span> Ringkasan</button>
+      <button class="nav-item" data-go="tutor"><span class="nav-icon">✦</span> Tutor AI</button>
+      <button class="nav-item" data-go="library"><span class="nav-icon">▤</span> Bank Soal</button>
+      <button class="nav-item" data-go="flashcards"><span class="nav-icon">▧</span> Kartu Hafalan</button>
+      <button class="nav-item" data-go="progress"><span class="nav-icon">◷</span> Progres</button>
+      <button class="nav-item" data-go="profile"><span class="nav-icon">☺</span> Profil</button>
+    </nav>
+    <p class="sidebar-footer">© 2026 Nathan Ardiansyahri Putra</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="mobile-menu" class="icon-button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div>
+        <p class="eyebrow" id="top-eyebrow">RUANG BELAJAR</p>
+        <h2 id="view-title">Ringkasan</h2>
+      </div>
+      <div class="top-user">
+        <span id="top-user-name">Pengguna</span>
+        <div class="avatar" id="top-avatar" aria-hidden="true">P</div>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow light">SELAMAT DATANG DI NATHALEARN</p>
+          <h1>Belajar lebih terarah.</h1>
+          <p class="hero-sub">Bangun pemahaman, latih kemampuan, dan pantau progresmu dari satu tempat.</p>
+        </div>
+        <div class="hero-symbol" aria-hidden="true">✦</div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple" aria-hidden="true">▤</span><div><small>Total soal</small><strong id="stat-questions">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green" aria-hidden="true">✓</span><div><small>Latihan dikerjakan</small><strong id="stat-attempts">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon blue" aria-hidden="true">◎</span><div><small>Rata-rata nilai</small><strong id="stat-average">—</strong></div></article>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">MULAI DARI SINI</p><h3>Ruang belajarmu</h3></div></div>
+      <div class="feature-grid">
+        <button class="feature-card" data-go="tutor"><span class="feature-icon" aria-hidden="true">✦</span><b>Belajar dengan AI</b><small>Tanyakan konsep dan minta penjelasan bertahap.</small><span class="feature-arrow">→</span></button>
+        <button class="feature-card" data-go="library"><span class="feature-icon" aria-hidden="true">▤</span><b>Latihan soal</b><small>Buat soal dari materi atau kisi-kisimu.</small><span class="feature-arrow">→</span></button>
+        <button class="feature-card" data-go="flashcards"><span class="feature-icon" aria-hidden="true">▧</span><b>Hafalan cepat</b><small>Ulangi konsep dengan kartu belajar.</small><span class="feature-arrow">→</span></button>
+        <button class="feature-card" data-go="progress"><span class="feature-icon" aria-hidden="true">◷</span><b>Lihat progres</b><small>Kenali hasil latihan dan materi yang perlu diulang.</small><span class="feature-arrow">→</span></button>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">AKTIVITAS</p><h3>Latihan terakhir</h3></div></div>
+      <div id="recent-attempts" class="panel"><p class="muted">Belum ada aktivitas. Mulai latihan untuk melihat hasilnya.</p></div>
+    </section>
+
+    <!-- TUTOR -->
+    <section id="view-tutor" class="view">
+      <div class="page-intro">
+        <p class="eyebrow">PENDAMPING BELAJAR</p>
+        <h1>Tutor AI</h1>
+        <p>Tanyakan materi, minta analogi, atau minta penjelasan bertahap.</p>
+      </div>
+      <div class="panel chat-panel">
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+          <div class="chat-bubble assistant">Halo! Aku tutor NathaLearn. Sebutkan materi yang ingin kamu pelajari — kita bahas langkah demi langkah.</div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" maxlength="3000" placeholder="Contoh: Jelaskan persamaan linear dengan contoh sederhana…" required aria-label="Pesan untuk tutor" autocomplete="off" />
+          <button id="chat-send" class="btn primary" type="submit">Kirim ↑</button>
+        </form>
+        <p class="tiny muted">AI dapat membuat kesalahan. Cocokkan informasi penting dengan buku atau sumber tepercaya.</p>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="view-library" class="view">
+      <div class="page-intro">
+        <p class="eyebrow">PRAKTIK TERARAH</p>
+        <h1>Bank soal</h1>
+        <p>Buat latihan dari materi atau kisi-kisi, lalu kerjakan langsung.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Buat latihan dengan AI</h3>
+        <form id="generate-form">
+          <div class="form-grid">
+            <label class="field">Jenjang
+              <select id="gen-level"><option>SD</option><option selected>SMP</option><option>SMA/SMK</option><option>Perguruan Tinggi</option><option>Umum</option></select>
+            </label>
+            <label class="field">Kelas / semester
+              <input id="gen-grade" placeholder="Contoh: Kelas 9 / Semester 1" />
+            </label>
+            <label class="field">Mata pelajaran
+              <input id="gen-subject" placeholder="Contoh: Matematika" required />
+            </label>
+            <label class="field">Jumlah soal
+              <select id="gen-count"><option value="5">5 soal</option><option value="10" selected>10 soal</option><option value="15">15 soal</option></select>
+            </label>
+          </div>
+          <label class="field">Materi atau kisi-kisi
+            <textarea id="gen-material" rows="5" placeholder="Tempel kisi-kisi, catatan, atau materi di sini…" required></textarea>
+          </label>
+          <button id="generate-btn" class="btn primary" type="submit">✦ Buat soal</button>
+          <span id="generate-status" class="inline-status" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">KOLEKSI PRIBADI</p><h3>Soal tersimpan</h3></div>
+      </div>
+      <div id="question-list" class="question-list"><p class="muted">Belum ada soal. Buat latihan terlebih dahulu.</p></div>
+
+      <div id="quiz-area" class="panel hidden"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="view-flashcards" class="view">
+      <div class="page-intro">
+        <p class="eyebrow">INGAT LEBIH LAMA</p>
+        <h1>Kartu hafalan</h1>
+        <p>Kartu konsep dari materi latihanmu. Ketuk kartu untuk membalik.</p>
+      </div>
+      <div class="panel flashcard-panel">
+        <div class="flashcard-meta">
+          <span id="flashcard-counter">0 / 0</span>
+          <span class="muted">Ketuk kartu untuk membalik</span>
+        </div>
+        <button id="flashcard" class="flashcard" type="button" aria-live="polite">
+          <small id="flashcard-label">ISTILAH</small>
+          <strong id="flashcard-text">Belum ada kartu</strong>
+        </button>
+        <div class="flashcard-actions">
+          <button id="flash-prev" class="btn ghost" type="button">← Sebelumnya</button>
+          <button id="flash-next" class="btn primary" type="button">Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="view-progress" class="view">
+      <div class="page-intro">
+        <p class="eyebrow">HASIL BELAJAR</p>
+        <h1>Perkembangan</h1>
+        <p>Pantau latihan yang sudah kamu kerjakan.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple" aria-hidden="true">✓</span><div><small>Total latihan</small><strong id="progress-total">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green" aria-hidden="true">◎</span><div><small>Rata-rata nilai</small><strong id="progress-average">—</strong></div></article>
+        <article class="stat-card"><span class="stat-icon blue" aria-hidden="true">★</span><div><small>Nilai terbaik</small><strong id="progress-best">—</strong></div></article>
+      </div>
+      <div class="panel">
+        <h3>Riwayat latihan</h3>
+        <div id="progress-list"><p class="muted">Belum ada riwayat latihan.</p></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view">
+      <div class="page-intro">
+        <p class="eyebrow">PENGATURAN AKUN</p>
+        <h1>Profil belajar</h1>
+        <p>Atur identitas dan jenjang pendidikanmu.</p>
+      </div>
+      <form id="profile-form" class="panel">
+        <label class="field">Nama tampilan
+          <input id="profile-name" maxlength="80" required placeholder="Nama kamu" />
+        </label>
+        <label class="field">Jenjang
+          <select id="profile-level"><option>SD</option><option>SMP</option><option>SMA/SMK</option><option>Perguruan Tinggi</option><option>Umum</option></select>
+        </label>
+        <button class="btn primary" type="submit">Simpan profil</button>
+        <span id="profile-status" class="inline-status" role="status" aria-live="polite"></span>
+      </form>
+      <div class="panel" style="margin-top:16px">
+        <h3>Tentang aplikasi</h3>
+        <p class="muted tiny">NathaLearn v1.0 — dibuat oleh <strong>Nathan Ardiansyahri Putra</strong>. Bertenaga Gemini AI.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+            </html>
