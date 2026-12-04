@@ -1,5 +1,3 @@
-// Vercel Serverless Function — generate soal pilihan ganda via Gemini
-
 function validateQuestion(q) {
   if (!q || typeof q !== 'object') return null;
   if (typeof q.question !== 'string' || !q.question.trim()) return null;
@@ -52,11 +50,15 @@ Kembalikan HANYA JSON array (tanpa teks lain) dengan format:
 "answer" adalah index (0-3) dari opsi yang benar. Semua soal harus berdasarkan materi yang diberikan.`;
 
   try {
+    // MENGGUNAKAN HEADER x-goog-api-key (Format baru Google)
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'x-goog-api-key': API_KEY
+        },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
@@ -81,7 +83,6 @@ Kembalikan HANYA JSON array (tanpa teks lain) dengan format:
       return res.status(502).json({ error: 'Jawaban kosong dari AI' });
     }
 
-    // Robust parsing: try direct JSON, then extract from markdown fences
     let parsed = null;
     try { parsed = JSON.parse(text); } catch {}
     if (!parsed) {
@@ -104,4 +105,4 @@ Kembalikan HANYA JSON array (tanpa teks lain) dengan format:
     console.error('Handler error:', err);
     return res.status(500).json({ error: 'Terjadi kesalahan server' });
   }
-    }
+             }
