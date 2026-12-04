@@ -1,1 +1,8 @@
-
+{
+  "name": "nathalearn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NathaLearn — belajar lebih terarah dengan AI. Dibuat oleh Nathan Ardiansyahri Putra.",
+  "engines": { "node": ">=18" }
+}
